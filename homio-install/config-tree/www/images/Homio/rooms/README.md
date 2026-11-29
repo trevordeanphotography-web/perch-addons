@@ -21,13 +21,16 @@ Have already:
   Used by: Makeup Room
 - living_room.jpg — living room, couches + plaid, hardwood (Trevor, Nov 25, washed to match)
   Used by: Living Room
+- master.jpg — master bedroom, plaid bedding, ceiling fan (Trevor, Nov 28, washed to match)
+  Used by: Master Bedroom
+- nursery.jpg — nursery / little man cave, national park posters (Trevor, Nov 28, washed to match)
+  Used by: Nursery
+- hallway.jpg — upstairs hallway, chandelier + staircase (Trevor, Nov 28, washed to match)
+  Used by: Hallway (covers the bathroom too, after the merge)
+- den.jpg — den / playroom, foam couch + climbing wall (Trevor, Nov 28, washed to match)
+  Used by: Den
 
-Still needed (take or pick a stand-in for each — a room without its photo
-still works, the hero just has no background until it lands):
-- den.jpg — Den
-- hallway.jpg — Hallway (covers the bathroom too, after the merge)
-- master.jpg — Master Bedroom
-- nursery.jpg — Nursery
+All 11 room photos are now staged — nothing still needed.
 
 No longer needed (consolidated away 2026-11-25):
 - bathroom.jpg — Bathroom merged into Hallway
