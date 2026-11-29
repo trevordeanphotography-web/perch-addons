@@ -13,7 +13,7 @@ Have already:
   Used by: Exterior
 - mudroom.jpg — mudroom / front entry (Trevor, Nov 25, washed to match)
   Used by: Mud Room
-- garage.jpg — garage with hot tub (Trevor, Nov 25, washed to match)
+- garage.jpg — garage hot tub corner, towels + signs (Trevor, Nov 28, updated shot, washed to match)
   Used by: Garage
 - kitchen.jpg — kitchen, dining table visible behind (Trevor, Nov 25, washed to match)
   Used by: Kitchen (covers kitchen + dining)
