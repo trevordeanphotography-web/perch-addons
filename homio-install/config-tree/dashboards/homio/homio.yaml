@@ -14,6 +14,9 @@
 #   slider appears under a light that is ON -> drag to dim
 #   tap a switch/plug/speaker -> toggles it
 #   tap the Mudroom Door lock -> locks / unlocks it
+#   tap a Cam card -> opens that camera's live view (Ring wakes on tap, a
+#     few seconds to start; nothing streams until you tap it, so the room
+#     pages stay light on the old tablets)
 #   tap the Alarm -> opens HA's alarm dialog (arm home / arm away / disarm)
 #   hold the Alarm -> arms Away immediately (one gesture when heading out)
 #
@@ -50,17 +53,18 @@
 # - No temp/humidity sensors and no climate entities anywhere, so room
 #   heroes show photo + name only (show_temp / show_humid stay off) and
 #   homio_thermostat is unused. No cover entities: garage doors are lights.
-# - Icons must be one of the 19 shipped SVGs (lamp, pendent, plug, door,
-#   apple_tv, power_on, power_off, ...). The README example's `tv` and
-#   `window` icons do NOT exist in the zip, so Fire TVs use apple_tv and
-#   speakers use power_on (no speaker icon shipped yet).
+# - Icons must be one of the 20 shipped SVGs (lamp, pendent, plug, door,
+#   apple_tv, power_on, power_off, camera, ...). The README example's `tv`
+#   and `window` icons do NOT exist in the zip, so Fire TVs use apple_tv and
+#   speakers use power_on (no speaker icon shipped yet). camera.svg is a
+#   Skipper-drawn videocam glyph in the same white-filled 50x50 style as
+#   the Homio set (no camera icon ships upstream).
 #
-# Photos staged (see www/images/Homio/rooms/README.md): welcome.jpg (front
-# of house, Welcome hero), exterior.jpg (backyard, Exterior hero),
-# mudroom.jpg, garage.jpg, kitchen.jpg, makeup.jpg (all Trevor, Nov 25,
-# washed to match). Still NEEDED: living_room, den, hallway, master,
-# nursery. A room whose photo is missing still works — the hero just has
-# no background until the photo lands.
+# Photos staged (see www/images/Homio/rooms/README.md): ALL 11 room
+# photos are in — welcome, exterior, mudroom, garage (updated shot Nov 28),
+# kitchen, makeup, living_room, den, hallway, master, nursery (all Trevor,
+# washed to match). Nothing still needed. A room whose photo is missing
+# still works — the hero just has no background until the photo lands.
 #
 # Still open: boys' rooms (Robbie Dean / Keagan) were not in this batch of
 # screenshots — if they are Google Home rooms, send those and they get
@@ -182,6 +186,16 @@ views:
             entity: media_player.playroom_speaker
             name: Living Room Speaker
 
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.living_room_living_room_live_view
+            name: Living Room Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
   - type: custom:grid-layout
     title: Kitchen
     path: kitchen
@@ -257,6 +271,16 @@ views:
             entity: media_player.kitchen_bose_2
             name: Bose
 
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.kitchen_kitchen_live_view
+            name: Kitchen Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
   - type: custom:grid-layout
     title: Den
     path: den
@@ -297,6 +321,16 @@ views:
             entity: media_player.den_den_roku_2
             name: Den Roku
 
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.den_den_live_view
+            name: Den Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
   - type: custom:grid-layout
     title: Hallway
     path: hallway
@@ -439,6 +473,16 @@ views:
             entity: light.pot_light_3
             name: Mudroom
 
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.exterior_mudroom_doorbell_live_view
+            name: Doorbell Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
   - type: custom:grid-layout
     title: Nursery
     path: nursery
@@ -472,6 +516,16 @@ views:
             entity: media_player.nursery_speaker
             name: Nursery speaker
 
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.boys_room_nursery_live_view
+            name: Nursery Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
   - type: custom:grid-layout
     title: Garage
     path: garage
@@ -533,6 +587,16 @@ views:
             entity: script.hot_tub_soak_mode
             name: Hot Tub Soak Mode
 
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.garage_garage_live_view
+            name: Garage Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
   - type: custom:grid-layout
     title: Exterior
     path: exterior
@@ -631,3 +695,43 @@ views:
               icon: pendent
             entity: light.front_bridge_light
             name: Front Bridge Cam Light
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.exterior_backyard_live_view
+            name: Backyard Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.exterior_driveway_live_view
+            name: Driveway Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.exterior_front_bridge_live_view
+            name: Front Bridge Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
+          - type: custom:button-card
+            template:
+              - homio_entity
+            variables:
+              icon: camera
+            entity: camera.exterior_bravo_side_live_view
+            name: Bravo Side Cam
+            state_display: "Live view"
+            tap_action:
+              action: more-info
