@@ -1,5 +1,5 @@
 # Homio dashboard for The Perch (Trevor Rideout)
-# Status: 2026-12-05 (fix8). ALL rooms built from TWO verified sources:
+# Status: 2026-12-05 (fix10). ALL rooms built from TWO verified sources:
 # (1) the live HA entity pull 2026-11-23 (596 entities,
 # ha-states-2026-11-23.json) and (2) Trevor's Google Home screenshots
 # 2026-11-23 ~21:02-21:09. Consolidated 2026-11-25 (Trevor): 14 views ->
@@ -18,6 +18,14 @@
 # reordered to Trevor's order: Master Ceiling, Closet Light, Reading
 # Lamp, Mood Lights, Night Light 3, Master Fire TV, Master Nest, then
 # Master Light 1-4 at the end. Same verification as fix7.
+# NOTE: the Dec 5 fix8 ZIP was renamed to fix9 — a fix8 already existed
+# from Nov 30. The fix9 file is the one to install (same content).
+# fix10 (2026-12-05, Trevor): full kiosk mode for the iPads. The
+# kiosk-mode plugin (HACS v16.0.0, already installed) now hides the HA
+# header + sidebar whenever Homio loads (kiosk_mode: kiosk: true at the
+# root of this file), so the Home Screen icon opens straight into a clean
+# fullscreen dashboard with no ?kiosk in the URL. Applies to everyone
+# viewing Homio; ?disable_km in the URL brings the normal UI back.
 #
 # Interaction model (from homio_light.yaml — tell Leslie this once):
 #   tap a light that is OFF  -> turns it ON
@@ -92,6 +100,15 @@
 # media_player.keagans_fire) are the only per-boy entities found so far.
 
 button_card_templates: !include_dir_merge_named /config/dashboards/templates/button_cards
+# Kiosk mode (fix10, 2026-12-05, Trevor): full kiosk on the iPads — the
+# kiosk-mode plugin (HACS, v16.0.0, already installed) hides the HA header
+# and sidebar whenever Homio loads, so no ?kiosk is needed in the URL and
+# the Home Screen icon opens straight into a clean fullscreen dashboard.
+# Applies to everyone viewing Homio (iPads, phone, Nest Hub cast) — Homio
+# has its own room nav + Perch back-link, so nothing is lost. To get the
+# normal HA header/sidebar back temporarily, add ?disable_km to the URL.
+kiosk_mode:
+  kiosk: true
 views:
   - type: custom:grid-layout
     title: Welcome Home
