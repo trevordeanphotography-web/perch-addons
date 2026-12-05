@@ -1,5 +1,5 @@
 # Homio dashboard for The Perch (Trevor Rideout)
-# Status: 2026-12-05 (fix7). ALL rooms built from TWO verified sources:
+# Status: 2026-12-05 (fix8). ALL rooms built from TWO verified sources:
 # (1) the live HA entity pull 2026-11-23 (596 entities,
 # ha-states-2026-11-23.json) and (2) Trevor's Google Home screenshots
 # 2026-11-23 ~21:02-21:09. Consolidated 2026-11-25 (Trevor): 14 views ->
@@ -12,6 +12,12 @@
 # on tap (more-info) instead of a dead toggle; double-tap any light for
 # its colour controls. Verified against the live HA pull 2026-12-05
 # (636 entities, ha-states-2026-12-05.json).
+# fix8 (2026-12-05, Trevor): Kitchen Bose swapped to media_player.bose
+# (the kitchen_bose_2 entity reads 'unknown' — a leftover from the
+# reconnection a couple of weeks ago, per Trevor). Master Bedroom
+# reordered to Trevor's order: Master Ceiling, Closet Light, Reading
+# Lamp, Mood Lights, Night Light 3, Master Fire TV, Master Nest, then
+# Master Light 1-4 at the end. Same verification as fix7.
 #
 # Interaction model (from homio_light.yaml — tell Leslie this once):
 #   tap a light that is OFF  -> turns it ON
@@ -23,8 +29,10 @@
 #   tap a switch/plug -> toggles it
 #   tap a TV / speaker / Roku / Nest -> opens its controls (more-info).
 #     A plain toggle does NOT work for media players: Fire TVs sit at
-#     'idle', so toggle calls turn_off and nothing visibly happens, and
-#     the Kitchen Bose reads 'unknown'. The dialog is the real control.
+#     'idle', so toggle calls turn_off and nothing visibly happens. The
+#     dialog is the real control. (The old Kitchen Bose entity
+#     kitchen_bose_2 read 'unknown' — a reconnection leftover; the card
+#     now uses media_player.bose, per Trevor 2026-12-05.)
 #   tap the Mudroom Door lock -> locks / unlocks it
 #   tap a Cam card -> opens that camera's live view (Ring wakes on tap, a
 #     few seconds to start; nothing streams until you tap it, so the room
@@ -284,7 +292,7 @@ views:
               - homio_entity
             variables:
               icon: power_on
-            entity: media_player.kitchen_bose_2
+            entity: media_player.bose
             name: Bose
             tap_action:
               action: more-info
@@ -425,6 +433,20 @@ views:
             name: Master Ceiling
           - type: custom:button-card
             template:
+              - homio_light
+            variables:
+              icon: lamp
+            entity: light.master_h6008
+            name: Closet Light
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: lamp
+            entity: light.master_h6008_3
+            name: Reading Lamp
+          - type: custom:button-card
+            template:
               - homio_entity
             variables:
               icon: plug
@@ -483,20 +505,6 @@ views:
               icon: pendent
             entity: light.master_h6008_2
             name: Master Light 4
-          - type: custom:button-card
-            template:
-              - homio_light
-            variables:
-              icon: lamp
-            entity: light.master_h6008_3
-            name: Reading Lamp
-          - type: custom:button-card
-            template:
-              - homio_light
-            variables:
-              icon: lamp
-            entity: light.master_h6008
-            name: Closet Light
 
   - type: custom:grid-layout
     title: Makeup Room
