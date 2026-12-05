@@ -1,18 +1,30 @@
 # Homio dashboard for The Perch (Trevor Rideout)
-# Status: 2026-11-25 ~00:52 NST. ALL rooms built from TWO verified sources:
+# Status: 2026-12-05 (fix7). ALL rooms built from TWO verified sources:
 # (1) the live HA entity pull 2026-11-23 (596 entities,
 # ha-states-2026-11-23.json) and (2) Trevor's Google Home screenshots
 # 2026-11-23 ~21:02-21:09. Consolidated 2026-11-25 (Trevor): 14 views ->
 # 11. Exterior holds Front Yard + Driveway + Backyard (backyard photo is
 # the hero); Bathroom merged into Hallway; Kitchen covers kitchen + dining
 # (photo shows both). Room pages no longer mirror Google Home 1:1.
+# fix7 (2026-12-05, Trevor): Govee master-bedroom lights added — Master
+# Ceiling group first (single toggle), the 6 individual bulbs at the end
+# of the row (scroll right); every TV/speaker card now opens its controls
+# on tap (more-info) instead of a dead toggle; double-tap any light for
+# its colour controls. Verified against the live HA pull 2026-12-05
+# (636 entities, ha-states-2026-12-05.json).
 #
 # Interaction model (from homio_light.yaml — tell Leslie this once):
 #   tap a light that is OFF  -> turns it ON
 #   tap a light that is ON   -> does nothing (avoids accidental switch-offs)
 #   hold a light that is ON  -> turns it OFF
 #   slider appears under a light that is ON -> drag to dim
-#   tap a switch/plug/speaker -> toggles it
+#   double-tap a light -> opens its colour controls (colour temp + colour
+#     picker in HA's light dialog; Homio's card has brightness only)
+#   tap a switch/plug -> toggles it
+#   tap a TV / speaker / Roku / Nest -> opens its controls (more-info).
+#     A plain toggle does NOT work for media players: Fire TVs sit at
+#     'idle', so toggle calls turn_off and nothing visibly happens, and
+#     the Kitchen Bose reads 'unknown'. The dialog is the real control.
 #   tap the Mudroom Door lock -> locks / unlocks it
 #   tap a Cam card -> opens that camera's live view (Ring wakes on tap, a
 #     few seconds to start; nothing streams until you tap it, so the room
@@ -178,6 +190,8 @@ views:
               icon: apple_tv
             entity: media_player.living_room_living_room_fire_tv
             name: Living Room Fire TV
+            tap_action:
+              action: more-info
           - type: custom:button-card
             template:
               - homio_entity
@@ -185,6 +199,8 @@ views:
               icon: power_on
             entity: media_player.playroom_speaker
             name: Living Room Speaker
+            tap_action:
+              action: more-info
 
           - type: custom:button-card
             template:
@@ -270,6 +286,8 @@ views:
               icon: power_on
             entity: media_player.kitchen_bose_2
             name: Bose
+            tap_action:
+              action: more-info
 
           - type: custom:button-card
             template:
@@ -320,6 +338,8 @@ views:
               icon: apple_tv
             entity: media_player.den_den_roku_2
             name: Den Roku
+            tap_action:
+              action: more-info
 
           - type: custom:button-card
             template:
@@ -368,6 +388,8 @@ views:
               icon: power_on
             entity: media_player.office_speaker
             name: Hall Speaker
+            tap_action:
+              action: more-info
           - type: custom:button-card
             template:
               - homio_entity
@@ -396,6 +418,13 @@ views:
         cards:
           - type: custom:button-card
             template:
+              - homio_light
+            variables:
+              icon: pendent
+            entity: light.master_ceiling
+            name: Master Ceiling
+          - type: custom:button-card
+            template:
               - homio_entity
             variables:
               icon: plug
@@ -415,6 +444,8 @@ views:
               icon: apple_tv
             entity: media_player.master_master_fire_tv_2
             name: Master Fire TV
+            tap_action:
+              action: more-info
           - type: custom:button-card
             template:
               - homio_entity
@@ -422,6 +453,50 @@ views:
               icon: power_on
             entity: media_player.master_nest
             name: Master Nest
+            tap_action:
+              action: more-info
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: pendent
+            entity: light.master_h6008_5
+            name: Master Light 1
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: pendent
+            entity: light.master_h6008_4
+            name: Master Light 2
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: pendent
+            entity: light.master_h6008_6
+            name: Master Light 3
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: pendent
+            entity: light.master_h6008_2
+            name: Master Light 4
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: lamp
+            entity: light.master_h6008_3
+            name: Reading Lamp
+          - type: custom:button-card
+            template:
+              - homio_light
+            variables:
+              icon: lamp
+            entity: light.master_h6008
+            name: Closet Light
 
   - type: custom:grid-layout
     title: Makeup Room
@@ -515,6 +590,8 @@ views:
               icon: power_on
             entity: media_player.nursery_speaker
             name: Nursery speaker
+            tap_action:
+              action: more-info
 
           - type: custom:button-card
             template:
@@ -565,6 +642,8 @@ views:
               icon: power_on
             entity: media_player.garage_speaker
             name: Garage speaker
+            tap_action:
+              action: more-info
           - type: custom:button-card
             template:
               - homio_entity
@@ -579,6 +658,8 @@ views:
               icon: apple_tv
             entity: media_player.garage_garage_fire_tv
             name: Garage Fire TV
+            tap_action:
+              action: more-info
           - type: custom:button-card
             template:
               - homio_entity

@@ -21,6 +21,13 @@ homio_light:
         return "toggle"
         else return "none"
       ]]]
+  # Double-tap opens HA's light dialog (brightness + colour temperature +
+  # colour picker). Homio's card has no built-in colour control — the slider
+  # is brightness only — so this is how colour-capable lights (Govee, the
+  # Tuya A19s, Merkury) get their colour controls on the dashboard.
+  # Single-tap / hold behaviour is unchanged.
+  double_tap_action:
+    action: more-info
   styles:
     label:
       - position: absolute
